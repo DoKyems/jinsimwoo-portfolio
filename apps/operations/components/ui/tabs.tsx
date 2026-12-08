@@ -2,7 +2,7 @@
 
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { Suspense } from 'react';
-import BrandLoading from '@/app/brand-loading';
+import BrandLoading from '@/features/ui/brand-loading';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
