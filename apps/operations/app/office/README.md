@@ -10,7 +10,7 @@
 
 자정을 넘긴 퇴근은 다음 날의 시각으로 계산합니다. 출근과 퇴근을 각각 대조하므로 퇴근 칸만 잘못됐을 때 정상 출근 시각은 그대로 쓸 수 있습니다.
 
-- [엑셀·ZIP 처리](../../shared/office-workbook.mjs)
-- [근무 시간 계산](../../shared/payroll-attendance.mjs)
+- [엑셀·ZIP 처리](../../domain/office/office-workbook.mjs)
+- [근무 시간 계산](../../domain/attendance/payroll-attendance.mjs)
 - [백그라운드 파일 처리](office-worker.ts)
-- [검증 사례](../../tests/caps-attendance.test.mjs)
+- [검증 사례](../../tests/attendance/caps-attendance.test.mjs)

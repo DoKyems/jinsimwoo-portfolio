@@ -5,13 +5,13 @@ import {
   MAX_DOCUMENT_BYTES,
   documentType,
   validateEmployment,
-} from '@/shared/employment.mjs';
+} from '@/domain/accounts/employment.mjs';
 import {
   openProfile,
   sealProfile,
   sealBytes,
   openBytes,
-} from '@/shared/employment-crypto.mjs';
+} from '@/domain/accounts/employment-crypto.mjs';
 export async function logEmploymentAccess(
   actorId: string,
   userId: string,

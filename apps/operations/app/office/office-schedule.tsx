@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
-import { calendarPreview } from '@/shared/calendar-preview.mjs';
-import { isMaleStaff } from '@/shared/access.mjs';
-import { defaultPlannedStart } from '@/shared/planned-start.mjs';
+import { calendarPreview } from '@/domain/calendar/calendar-preview.mjs';
+import { isMaleStaff } from '@/domain/accounts/access.mjs';
+import { defaultPlannedStart } from '@/domain/attendance/planned-start.mjs';
 import type { OfficePerson, OfficeSnapshot } from './office-types';
 
 type Props = {

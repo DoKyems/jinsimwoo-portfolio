@@ -5,7 +5,7 @@ import {
   exportWorkbook,
   zipFiles,
   sampleWorkbook,
-} from '@/shared/office-workbook.mjs';
+} from '@/domain/office/office-workbook.mjs';
 
 const sources = new Map<string, { name: string; bytes: Uint8Array }>();
 const scope = self as unknown as DedicatedWorkerGlobalScope;

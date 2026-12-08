@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-scheduler",
+  "main": "worker.ts",
+  "compatibility_date": "2026-05-15",
+  "vars": {
+    "APP_ORIGIN": "http://127.0.0.1:3000"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CLOCK",
+        "class_name": "RotationClock"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "RotationClock"
+      ]
+    }
+  ]
+}

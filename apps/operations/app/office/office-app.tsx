@@ -1,5 +1,5 @@
 'use client';
-import BrandLoading from '../brand-loading';
+import BrandLoading from '../../features/ui/brand-loading';
 import {
   useCallback,
   useEffect,
@@ -38,11 +38,11 @@ import {
   validateEdits,
   validDate,
   payrollTotals,
-} from '@/shared/office-model.mjs';
-import { userRoleLabel } from '@/shared/access.mjs';
+} from '@/domain/office/office-model.mjs';
+import { userRoleLabel } from '@/domain/accounts/access.mjs';
 import OfficePrint from './office-print';
 import OfficeSchedule from './office-schedule';
-import Logo from '../logo';
+import Logo from '../../features/ui/logo';
 import { saveDeviceFile, printDocument } from '@/lib/device-files';
 import officeWorkerUrl from './office-worker.ts?worker&url';
 import type {

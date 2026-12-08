@@ -1,6 +1,6 @@
 import { readStore } from '@/lib/store';
 import { respond } from '@/lib/transport';
-import { customerReservationDetails } from '@/shared/reservation-details.mjs';
+import { customerReservationDetails } from '@/domain/reservations/reservation-details.mjs';
 
 export async function GET(
   _request: Request,

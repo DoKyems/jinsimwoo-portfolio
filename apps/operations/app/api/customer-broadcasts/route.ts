@@ -2,16 +2,16 @@ import { after } from 'next/server';
 import { changeStore, readStore, runtime, rateLimit } from '@/lib/store';
 import { sessionUser } from '@/lib/service';
 import { respond, sameOrigin, tokenFrom } from '@/lib/transport';
-import { requireManager } from '@/shared/access.mjs';
+import { requireManager } from '@/domain/accounts/access.mjs';
 import {
   broadcastSnapshot,
   prepareBroadcast,
   startBroadcast,
   cancelBroadcast,
   setBroadcastBlocked,
-} from '@/shared/customer-broadcasts.mjs';
-import { smsConnected } from '@/shared/sms-provider.mjs';
-import { readBroadcastQuote } from '@/shared/broadcast-provider.mjs';
+} from '@/domain/customers/customer-broadcasts.mjs';
+import { smsConnected } from '@/integrations/sms/sms-provider.mjs';
+import { readBroadcastQuote } from '@/integrations/sms/broadcast-provider.mjs';
 import { flushCustomerBroadcasts } from '@/lib/customer-broadcasts';
 export async function GET(request: Request) {
   try {

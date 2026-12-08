@@ -1,13 +1,13 @@
-import { ensureReservationLinks } from '@/shared/reservation-details.mjs';
-import { noticeIsFresh } from '@/shared/notice-lifetime.mjs';
-import { tabletView } from '@/shared/tablet-view.mjs';
+import { ensureReservationLinks } from '@/domain/reservations/reservation-details.mjs';
+import { noticeIsFresh } from '@/domain/notifications/notice-lifetime.mjs';
+import { tabletView } from '@/domain/platform/tablet-view.mjs';
 import {
   saveCalendarDay,
   setRosterPlannedStart,
   calendarSnapshot,
   syncWorkCalendar,
-} from '@/shared/work-calendar.mjs';
-import { workdayDate } from '@/shared/rotation.mjs';
+} from '@/domain/calendar/work-calendar.mjs';
+import { workdayDate } from '@/domain/assignments/rotation.mjs';
 import {
   addScheduleColumn,
   editScheduleTime,
@@ -16,22 +16,22 @@ import {
   assignCheckedInEmployee,
   scheduleSnapshot,
   assignmentWarnings,
-} from '@/shared/manual-schedule.mjs';
-import { syncAutomaticSchedule } from '@/shared/schedule-notifications.mjs';
+} from '@/domain/assignments/manual-schedule.mjs';
+import { syncAutomaticSchedule } from '@/domain/notifications/schedule-notifications.mjs';
 import {
   customerMessageSnapshot,
   configureRequestedReminders,
   saveMessageConfig,
   retryCustomerReminder,
   queueManualReservationMessage,
-} from '@/shared/customer-reminders.mjs';
-import { smsConnected } from '@/shared/sms-provider.mjs';
+} from '@/domain/customers/customer-reminders.mjs';
+import { smsConnected } from '@/integrations/sms/sms-provider.mjs';
 import {
   saveReservation,
   removeReservation,
   reservationSnapshot,
-} from '@/shared/reservations.mjs';
-import * as rotation from '@/shared/rotation.mjs';
+} from '@/domain/reservations/reservations.mjs';
+import * as rotation from '@/domain/assignments/rotation.mjs';
 import {
   isManager,
   isTablet,
@@ -44,7 +44,7 @@ import {
   publicUser,
   setRole,
   roleLabels,
-} from '@/shared/access.mjs';
+} from '@/domain/accounts/access.mjs';
 import {
   cleanName,
   cleanPassword,
@@ -56,25 +56,25 @@ import {
   requirePhoneChangePassword,
 } from './security';
 import { runtime, type Store } from './store';
-import { archiveWorkShift } from '@/shared/payroll-attendance.mjs';
-import { validSubscription } from './push';
+import { archiveWorkShift } from '@/domain/attendance/payroll-attendance.mjs';
+import { validSubscription } from '../integrations/push/web-push';
 import {
   addNotice,
   notifyStaff,
   staffRecipients,
   relevantNotice,
   activeSubscriptions,
-} from '@/shared/notifications.mjs';
-import { assignmentId } from '@/shared/rotation.mjs';
-import { personalView } from '@/shared/personal-view.mjs';
+} from '@/domain/notifications/notifications.mjs';
+import { assignmentId } from '@/domain/assignments/rotation.mjs';
+import { personalView } from '@/domain/assignments/personal-view.mjs';
 import {
   describeChange,
   notificationDraft,
   notifyChange,
   notifyOwnerActivity,
   notifyAttendanceActivity,
-} from '@/shared/change-notifications.mjs';
-import { sessionExpiry } from '@/shared/sessions.mjs';
+} from '@/domain/notifications/change-notifications.mjs';
+import { sessionExpiry } from '@/domain/accounts/sessions.mjs';
 import {
   addRosterUsers,
   markAttendance,
@@ -82,14 +82,14 @@ import {
   punchOwnAttendance,
   removeRosterEmployee,
   linkWorkforce,
-} from '@/shared/workforce.mjs';
+} from '@/domain/attendance/workforce.mjs';
 import {
   finishShift,
   resetShift,
   hasShiftRecords,
   shiftActions,
   advanceWorkday,
-} from '@/shared/workday.mjs';
+} from '@/domain/attendance/workday.mjs';
 import {
   normalizePhone,
   uniquePhone,
@@ -100,7 +100,7 @@ import {
   setAccountDisabled,
   canResetAccount,
   invalidateAccountSessions,
-} from '@/shared/accounts.mjs';
+} from '@/domain/accounts/accounts.mjs';
 const { newShift, recordTime, setTable, businessDate } =
   rotation as any;
 export function sessionUser(s: Store, token: string | null) {

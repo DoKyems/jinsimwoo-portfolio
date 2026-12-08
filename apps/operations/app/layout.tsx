@@ -5,9 +5,9 @@ import './font-pack.css';
 import './jinsimwoo-ui.css';
 import './dialog-pack.css';
 import './scroll-pack.css';
-import './employment.css';
+import '../features/workforce/employment.css';
 import './ios-glass.css';
-import { accentStyles, themeBoot } from '@/shared/theme.mjs';
+import { accentStyles, themeBoot } from '@/domain/platform/theme.mjs';
 export const metadata: Metadata = {
   title: '진심우',
   description: '출근 관리와 테이블 교체 배정',

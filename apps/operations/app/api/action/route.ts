@@ -1,9 +1,9 @@
 import { changeStore, rateLimit } from '@/lib/store';
 import { action } from '@/lib/service';
-import { flushPush } from '@/lib/push';
+import { flushPush } from '@/integrations/push/web-push';
 import { flushCustomerMessages } from '@/lib/customer-messages';
 import { respond, sameOrigin, tokenFrom } from '@/lib/transport';
-import { sessionCookie } from '@/shared/sessions.mjs';
+import { sessionCookie } from '@/domain/accounts/sessions.mjs';
 import { after } from 'next/server';
 export async function POST(request: Request) {
   try {

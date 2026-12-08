@@ -1,14 +1,14 @@
 import { changeStore, readStore } from '@/lib/store';
 import { sessionUser } from '@/lib/service';
-import { isManager } from '@/shared/access.mjs';
-import { findCustomers } from '@/shared/customers.mjs';
+import { isManager } from '@/domain/accounts/access.mjs';
+import { findCustomers } from '@/domain/customers/customers.mjs';
 import {
   listCustomerDirectory,
   customerDetail,
   changeCustomer,
   previewCustomerCleanup,
   cleanupCustomers,
-} from '@/shared/customer-directory.mjs';
+} from '@/domain/customers/customer-directory.mjs';
 import { respond, sameOrigin, tokenFrom } from '@/lib/transport';
 export async function GET(request: Request) {
   const { value } = await readStore();

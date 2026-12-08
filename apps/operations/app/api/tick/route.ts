@@ -1,12 +1,12 @@
 import { changeStore, readScreenStore, runtime } from '@/lib/store';
 import { tick } from '@/lib/service';
-import { flushPush } from '@/lib/push';
+import { flushPush } from '@/integrations/push/web-push';
 import { equal } from '@/lib/security';
 import { respond } from '@/lib/transport';
-import { pruneCustomerReminders, migrateRecipientLinks } from '@/shared/customer-reminders.mjs';
+import { pruneCustomerReminders, migrateRecipientLinks } from '@/domain/customers/customer-reminders.mjs';
 import { flushCustomerMessages } from '@/lib/customer-messages';
 import { flushCustomerBroadcasts } from '@/lib/customer-broadcasts';
-import { pushHealth } from '@/shared/push-health.mjs';
+import { pushHealth } from '@/domain/notifications/push-health.mjs';
 import { flushEmploymentCleanup } from '@/lib/employment';
 
 // Read-only diagnostics under the same server credential as the scheduler.

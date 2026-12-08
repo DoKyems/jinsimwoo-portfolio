@@ -1,14 +1,14 @@
-import { needsCalendarSync } from '@/shared/work-calendar.mjs';
-import { workdayDate } from '@/shared/rotation.mjs';
-import { needsAutomaticSchedule } from '@/shared/schedule-notifications.mjs';
+import { needsCalendarSync } from '@/domain/calendar/work-calendar.mjs';
+import { workdayDate } from '@/domain/assignments/rotation.mjs';
+import { needsAutomaticSchedule } from '@/domain/notifications/schedule-notifications.mjs';
 import { after } from 'next/server';
-import { flushPush } from '@/lib/push';
+import { flushPush } from '@/integrations/push/web-push';
 import { changeStore, readScreenStore } from '@/lib/store';
 import { sessionUser, snapshot, tick } from '@/lib/service';
 import { tokenFrom, respond } from '@/lib/transport';
 import { digest } from '@/lib/security';
-import { screenPayload } from '@/shared/state-fingerprint.mjs';
-import { smsConnected } from '@/shared/sms-provider.mjs';
+import { screenPayload } from '@/domain/storage/state-fingerprint.mjs';
+import { smsConnected } from '@/integrations/sms/sms-provider.mjs';
 import { runtime } from '@/lib/store';
 export async function GET(request: Request) {
   try {

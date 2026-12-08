@@ -1,4 +1,4 @@
-import { durationLabel, payrollTotals } from '@/shared/office-model.mjs';
+import { durationLabel, payrollTotals } from '@/domain/office/office-model.mjs';
 import type { OfficeDocument } from './office-types';
 export default function OfficePrint({
   documents,

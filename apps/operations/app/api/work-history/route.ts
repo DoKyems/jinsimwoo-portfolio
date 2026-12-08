@@ -1,9 +1,9 @@
 import { readScreenStore } from '@/lib/store';
 import { sessionUser } from '@/lib/service';
 import { tokenFrom, respond } from '@/lib/transport';
-import { isManager } from '@/shared/access.mjs';
-import { attendanceMonth } from '@/shared/attendance-ledger.mjs';
-import { workHistory } from '@/shared/workforce.mjs';
+import { isManager } from '@/domain/accounts/access.mjs';
+import { attendanceMonth } from '@/domain/attendance/attendance-ledger.mjs';
+import { workHistory } from '@/domain/attendance/workforce.mjs';
 
 export async function GET(request: Request) {
   try {

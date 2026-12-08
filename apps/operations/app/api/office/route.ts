@@ -1,7 +1,7 @@
 import { readScreenStore } from '@/lib/store';
 import { sessionUser } from '@/lib/service';
 import { respond, tokenFrom } from '@/lib/transport';
-import { canAccessOffice, officeSnapshot } from '@/shared/office-access.mjs';
+import { canAccessOffice, officeSnapshot } from '@/domain/office/office-access.mjs';
 
 export async function GET(request: Request) {
   try {

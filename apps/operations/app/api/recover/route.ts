@@ -1,7 +1,7 @@
 import { changeStore, rateLimit, runtime } from '@/lib/store';
 import { cleanPassword, passwordHash } from '@/lib/security';
 import { respond, sameOrigin } from '@/lib/transport';
-import { recoveryOwner, resetOwnerPassword } from '@/shared/recovery.mjs';
+import { recoveryOwner, resetOwnerPassword } from '@/domain/accounts/recovery.mjs';
 
 export async function POST(request: Request) {
   try {

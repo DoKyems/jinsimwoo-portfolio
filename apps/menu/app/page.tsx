@@ -1,4 +1,4 @@
-import MenuApp from "./menu-app";
+import MenuApp from "../features/catalog/menu-app";
 import { getMenu } from "@/lib/menu-store";
 import type { MenuSnapshot } from "@/lib/menu-types";
 

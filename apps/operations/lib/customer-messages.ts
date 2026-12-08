@@ -4,8 +4,8 @@ import {
   completeCustomerReminder,
   reminderPlan,
   isCustomerMessageDue,
-} from '@/shared/customer-reminders.mjs';
-import { sendCustomerSms, smsConnected } from '@/shared/sms-provider.mjs';
+} from '@/domain/customers/customer-reminders.mjs';
+import { sendCustomerSms, smsConnected } from '@/integrations/sms/sms-provider.mjs';
 
 export async function flushCustomerMessages(registrationId?: string) {
   const env = runtime();

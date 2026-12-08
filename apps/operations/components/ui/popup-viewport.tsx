@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { popupViewportBounds } from '@/shared/popup-viewport.mjs';
+import { popupViewportBounds } from '@/domain/platform/popup-viewport.mjs';
 
 /** A single fixed frame; the popup inside uses ordinary flex layout. */
 export function PopupViewport({

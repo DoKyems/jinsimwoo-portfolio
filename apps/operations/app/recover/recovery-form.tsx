@@ -1,6 +1,6 @@
 'use client';
-import Logo from '../logo';
-import { PasswordInput } from '../input-controls';
+import Logo from '../../features/ui/logo';
+import { PasswordInput } from '../../features/ui/input-controls';
 import { useEffect, useState, type FormEvent } from 'react';
 
 export default function RecoveryForm() {

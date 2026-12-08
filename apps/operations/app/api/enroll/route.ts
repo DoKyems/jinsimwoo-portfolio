@@ -2,8 +2,8 @@ import { changeStore, readStore, rateLimit } from '@/lib/store';
 import { action } from '@/lib/service';
 import { verifyPassword, cleanName, cleanPassword } from '@/lib/security';
 import { respond, sameOrigin } from '@/lib/transport';
-import { sessionCookie } from '@/shared/sessions.mjs';
-import { normalizePhone, uniquePhone } from '@/shared/accounts.mjs';
+import { sessionCookie } from '@/domain/accounts/sessions.mjs';
+import { normalizePhone, uniquePhone } from '@/domain/accounts/accounts.mjs';
 import {
   employmentForm,
   prepareEmployment,

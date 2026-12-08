@@ -2,14 +2,14 @@ import { changeStore, readStore, rateLimit } from '@/lib/store';
 import { requirePhoneChangePassword } from '@/lib/security';
 import { sessionUser } from '@/lib/service';
 import { respond, sameOrigin, tokenFrom } from '@/lib/transport';
-import { publicUser, isManager, canViewEmployeePersonalInfo } from '@/shared/access.mjs';
-import { normalizePhone, uniquePhone, accountLog } from '@/shared/accounts.mjs';
+import { publicUser, isManager, canViewEmployeePersonalInfo } from '@/domain/accounts/access.mjs';
+import { normalizePhone, uniquePhone, accountLog } from '@/domain/accounts/accounts.mjs';
 import {
   employmentRecord,
   employmentSubmissionStatus,
   requireEmploymentAccess,
   DOCUMENT_KINDS,
-} from '@/shared/employment.mjs';
+} from '@/domain/accounts/employment.mjs';
 import {
   employmentForm,
   prepareEmployment,

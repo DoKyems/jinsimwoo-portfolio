@@ -1,6 +1,6 @@
 'use client';
-import Logo from './logo';
-import BrandLoading from './brand-loading';
+import Logo from '../features/ui/logo';
+import BrandLoading from '../features/ui/brand-loading';
 import {
   useEffect,
   useRef,
@@ -56,17 +56,17 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
 } from '@/components/ui/alert-dialog';
-import { Switch } from './store-switch';
+import { Switch } from '../features/reservations/store-switch';
 import { Checkbox } from '@/components/ui/checkbox';
-import { parseRoster } from '@/shared/roster.mjs';
-import { assignedTable } from '@/shared/rotation.mjs';
-import ReservationBoard from './reservation-board';
-import TabletReservations from './tablet-reservations';
-import { PhoneInput, PasswordInput } from './input-controls';
-import { phoneDigits } from '@/shared/phone-input.mjs';
-import { DEFAULT_START } from '@/shared/planned-start.mjs';
-import { formatPhone } from '@/shared/accounts.mjs';
-import { shiftActions } from '@/shared/workday.mjs';
+import { parseRoster } from '@/domain/attendance/roster.mjs';
+import { assignedTable } from '@/domain/assignments/rotation.mjs';
+import ReservationBoard from '../features/reservations/reservation-board';
+import TabletReservations from '../features/reservations/tablet-reservations';
+import { PhoneInput, PasswordInput } from '../features/ui/input-controls';
+import { phoneDigits } from '@/domain/platform/phone-input.mjs';
+import { DEFAULT_START } from '@/domain/attendance/planned-start.mjs';
+import { formatPhone } from '@/domain/accounts/accounts.mjs';
+import { shiftActions } from '@/domain/attendance/workday.mjs';
 import {
   isManager,
   isTablet,
@@ -76,38 +76,38 @@ import {
   userRoleLabel,
   isMaleStaff,
   isWorkforceMember,
-} from '@/shared/access.mjs';
-import NotificationComposer from './notification-composer';
-import OcrPhoto from './ocr-photo';
-import ThemeSettings from './theme-settings';
-import SettingsNavigator from './settings-navigator';
-import { canAccessOffice } from '@/shared/office-access.mjs';
-import AppInfo from './app-info';
-import AppShare from './app-share';
-import { createStateReader, nextClockDelay } from '@/shared/state-reader.mjs';
-import { noticeIsFresh } from '@/shared/notice-lifetime.mjs';
-import { startTabletConnectionChecks } from '@/shared/tablet-connection.mjs';
+} from '@/domain/accounts/access.mjs';
+import NotificationComposer from '../features/settings/notification-composer';
+import OcrPhoto from '../features/workforce/ocr-photo';
+import ThemeSettings from '../features/settings/theme-settings';
+import SettingsNavigator from '../features/settings/settings-navigator';
+import { canAccessOffice } from '@/domain/office/office-access.mjs';
+import AppInfo from '../features/settings/app-info';
+import AppShare from '../features/settings/app-share';
+import { createStateReader, nextClockDelay } from '@/domain/storage/state-reader.mjs';
+import { noticeIsFresh } from '@/domain/notifications/notice-lifetime.mjs';
+import { startTabletConnectionChecks } from '@/domain/platform/tablet-connection.mjs';
 import {
   bindAudioActivation,
   createAudioActivation,
-} from '@/shared/audio-activation.mjs';
-import type { CropRegion } from './ocr-client';
-import EmploymentFields from './employment-fields';
-import PayrollPrompt from './payroll-prompt';
-import ScheduleBoard from './schedule-board';
-const AttendanceLedger = lazy(() => import('./attendance-ledger'));
-import type { reconcileOcr } from '@/shared/ocr-roster.mjs';
+} from '@/domain/notifications/audio-activation.mjs';
+import type { CropRegion } from '../features/workforce/ocr-client';
+import EmploymentFields from '../features/workforce/employment-fields';
+import PayrollPrompt from '../features/workforce/payroll-prompt';
+import ScheduleBoard from '../features/assignments/schedule-board';
+const AttendanceLedger = lazy(() => import('../features/attendance/attendance-ledger'));
+import type { reconcileOcr } from '@/domain/platform/ocr-roster.mjs';
 
-const RosterBoard = lazy(() => import('./roster-board'));
-const EmployeeInformation = lazy(() => import('./employee-information'));
-const WorkCalendar = lazy(() => import('./work-calendar'));
-const AccountManager = lazy(() => import('./account-manager'));
-const CustomerManager = lazy(() => import('./customer-manager'));
+const RosterBoard = lazy(() => import('../features/workforce/roster-board'));
+const EmployeeInformation = lazy(() => import('../features/workforce/employee-information'));
+const WorkCalendar = lazy(() => import('../features/calendar/work-calendar'));
+const AccountManager = lazy(() => import('../features/workforce/account-manager'));
+const CustomerManager = lazy(() => import('../features/customers/customer-manager'));
 const CustomerMessageSettings = lazy(
-  () => import('./customer-message-settings'),
+  () => import('../features/customers/customer-message-settings'),
 );
 const CustomerBroadcastSettings = lazy(
-  () => import('./customer-broadcast-settings'),
+  () => import('../features/customers/customer-broadcast-settings'),
 );
 
 type Employee = {
@@ -901,7 +901,7 @@ export default function CrewApp() {
     setOcrProgress(0);
     setOcrLabel('사진 처리 중');
     try {
-      const { readRosterPhoto } = await import('./ocr-client');
+      const { readRosterPhoto } = await import('../features/workforce/ocr-client');
       const result = await readRosterPhoto(
         file,
         (liveData.current?.users || [])

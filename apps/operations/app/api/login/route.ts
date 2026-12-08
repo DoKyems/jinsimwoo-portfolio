@@ -1,7 +1,7 @@
 import { changeStore, rateLimit } from '@/lib/store';
 import { action } from '@/lib/service';
 import { sameOrigin, tokenFrom } from '@/lib/transport';
-import { sessionCookie } from '@/shared/sessions.mjs';
+import { sessionCookie } from '@/domain/accounts/sessions.mjs';
 
 // A normal password form and navigation allow the device password manager to
 // recognize a successful sign-in. Passwords never enter a redirect URL.

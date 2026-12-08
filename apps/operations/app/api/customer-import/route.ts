@@ -1,7 +1,7 @@
 import { changeStore, readStore, runtime } from '@/lib/store';
 import { digest, equal } from '@/lib/security';
 import { respond } from '@/lib/transport';
-import { importCustomers, importStatus } from '@/shared/customers.mjs';
+import { importCustomers, importStatus } from '@/domain/customers/customers.mjs';
 function authorization(request: Request) {
   try {
     const permit = JSON.parse(runtime().CUSTOMER_IMPORT_PERMIT || 'null');

@@ -11,8 +11,8 @@ import {
   missingPayroll,
   completePayroll,
   requireEmploymentAccess,
-} from '@/shared/employment.mjs';
-import { sealProfile } from '@/shared/employment-crypto.mjs';
+} from '@/domain/accounts/employment.mjs';
+import { sealProfile } from '@/domain/accounts/employment-crypto.mjs';
 
 export async function GET(request: Request) {
   try {

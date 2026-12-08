@@ -2,9 +2,9 @@ import { changeStore, readStore, runtime } from './store';
 import {
   claimBroadcast,
   completeBroadcast,
-} from '@/shared/customer-broadcasts.mjs';
-import { sendBroadcastBatch } from '@/shared/broadcast-provider.mjs';
-import { smsConnected } from '@/shared/sms-provider.mjs';
+} from '@/domain/customers/customer-broadcasts.mjs';
+import { sendBroadcastBatch } from '@/integrations/sms/broadcast-provider.mjs';
+import { smsConnected } from '@/integrations/sms/sms-provider.mjs';
 export async function flushCustomerBroadcasts() {
   if (!smsConnected(runtime())) return;
   const { value } = await readStore();

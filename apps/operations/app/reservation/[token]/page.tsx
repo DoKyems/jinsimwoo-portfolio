@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuestReservation from '../../guest-reservation';
+import GuestReservation from '../../../features/reservations/guest-reservation';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: '예약 안내 | 진심우',

@@ -1,15 +1,15 @@
-import { migrateReservationNoticeIds } from '@/shared/reservation-notifications.mjs';
-import { migrateManualSchedule } from '@/shared/manual-schedule.mjs';
+import { migrateReservationNoticeIds } from '@/domain/notifications/reservation-notifications.mjs';
+import { migrateManualSchedule } from '@/domain/assignments/manual-schedule.mjs';
 import { env } from 'cloudflare:workers';
-import { newShift, normalizeShift } from '@/shared/rotation.mjs';
-import { linkWorkforce } from '@/shared/workforce.mjs';
-import { migrateRoles } from '@/shared/store-migrations.mjs';
-import { workdayCutoff } from '@/shared/workday.mjs';
-import { transactStore } from '@/shared/store-transactions.mjs';
+import { newShift, normalizeShift } from '@/domain/assignments/rotation.mjs';
+import { linkWorkforce } from '@/domain/attendance/workforce.mjs';
+import { migrateRoles } from '@/domain/storage/store-migrations.mjs';
+import { workdayCutoff } from '@/domain/attendance/workday.mjs';
+import { transactStore } from '@/domain/storage/store-transactions.mjs';
 import {
   screenStoreQuery,
   officeStoreQuery,
-} from '@/shared/store-projection.mjs';
+} from '@/domain/storage/store-projection.mjs';
 export const runtime = () => env as unknown as Record<string, any>;
 export type Store = {
   users: any[];
