@@ -7,7 +7,7 @@
 JDK 17과 Android SDK 36을 준비하고 이 폴더에서 실행합니다.
 
 ```sh
-./gradlew testDebugUnitTest assembleDebug
+sh ./gradlew testDebugUnitTest assembleDebug
 ```
 
 Windows에서는 `gradlew.bat testDebugUnitTest assembleDebug`를 사용하세요. APK는 `app/build/outputs/apk/debug/`에 생성됩니다.
