@@ -1,0 +1,1220 @@
+.office-app,
+.office-login {
+  --office-ink: var(--foreground);
+  color: var(--foreground);
+  font-family: var(--ui-font), 'Pretendard Variable', sans-serif;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.office-app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.office-app button,
+.office-login button {
+  font: inherit;
+  cursor: pointer;
+}
+.office-app button:disabled,
+.office-login button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.office-app :is(input, select),
+.office-login input {
+  font: inherit;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--input-line, var(--line));
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  min-width: 0;
+}
+.office-app :is(input, select):focus-visible,
+.office-app button:focus-visible,
+.office-app a:focus-visible,
+.office-login :focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.office-app :is(input[type='checkbox'], input[type='radio']),
+.office-login input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  accent-color: var(--primary);
+  flex: 0 0 auto;
+}
+.office-app ::selection,
+.office-login ::selection {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+.office-app * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input-line, #aaa) transparent;
+  overscroll-behavior: none;
+}
+.office-app input {
+  caret-color: var(--accent-text);
+}
+.office-app :is(h1, h2, h3, p),
+.office-login :is(h1, p) {
+  margin: 0;
+}
+.office-app h2,
+.office-login h1 {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.office-app :is(p, small),
+.office-login p {
+  line-height: 1.55;
+}
+.office-header {
+  min-height: 82px;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.office-brand,
+.office-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.office-brand h1 {
+  font-size: 22px;
+  font-weight: 600;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.office-brand .brand-wordmark {
+  width: 152px;
+}
+.office-login .brand-wordmark {
+  width: 190px;
+  margin-bottom: 28px;
+}
+.office-account {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.office-account small {
+  color: var(--secondary-text);
+  font-size: 12px;
+  font-weight: 400;
+}
+.office-button,
+.office-icon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--foreground);
+  padding: 10px 14px;
+  font-weight: 600 !important;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+.office-button:hover,
+.office-icon-button:hover {
+  background: var(--muted);
+}
+.office-app .office-button.primary,
+.office-login .office-button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--glass-rim);
+  border-radius: var(--glass-control-radius);
+}
+.office-app .office-button.primary:hover,
+.office-login .office-button.primary:hover {
+  background: var(--primary-hover);
+}
+.office-icon-button {
+  width: 44px;
+  padding: 9px;
+  border-color: transparent;
+  flex-shrink: 0;
+}
+.office-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.office-messages {
+  flex-shrink: 0;
+}
+.office-feedback {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--muted);
+  color: var(--foreground);
+  min-height: 44px;
+  line-height: 1.5;
+}
+.office-feedback button {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  min-width: 36px;
+  min-height: 32px;
+}
+.office-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+.office-login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 56px 20px;
+}
+.office-login section {
+  width: min(400px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 32px;
+  border-radius: 16px;
+}
+.office-login h1 {
+  font-size: 26px;
+  margin-top: 20px;
+}
+.office-login section > p {
+  color: var(--secondary-text);
+  margin: 8px 0 24px;
+}
+.office-login form {
+  display: grid;
+  gap: 18px;
+}
+.office-login label:not(.office-check) {
+  display: grid;
+  gap: 8px;
+  font-weight: 550;
+}
+.office-return {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--foreground);
+  min-height: 44px;
+}
+.office-start {
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: clamp(24px, 5vh, 56px) 24px 28px;
+  width: min(880px, 100%);
+}
+.office-start-heading {
+  margin-bottom: 26px;
+}
+.office-start-heading h2 {
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.office-start-heading p {
+  color: var(--secondary-text);
+  font-size: 15px;
+}
+.office-dropzone {
+  min-height: 260px;
+  border: 1px dashed var(--input-line, #999);
+  background: var(--card);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  padding: 28px;
+}
+.office-dropzone.is-dragging {
+  background: var(--accent-bg);
+  border-color: var(--accent-text);
+}
+.office-dropzone h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.office-dropzone p {
+  color: var(--secondary-text);
+}
+.office-dropzone small {
+  color: var(--secondary-text);
+  font-size: 12px;
+}
+.office-start-mode {
+  border: 0;
+  padding: 0;
+  margin: 26px 0 0;
+  display: flex;
+  gap: 12px;
+}
+.office-start-mode legend {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.office-start-mode label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex: 1;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.office-start-mode label.is-selected {
+  border-color: var(--foreground);
+  background: var(--card);
+}
+.office-start-mode label input {
+  margin-top: 3px;
+}
+.office-start-mode span {
+  display: grid;
+  gap: 4px;
+}
+.office-start-mode small {
+  color: var(--secondary-text);
+}
+.office-workbench {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr) 340px;
+  flex: 1;
+  min-height: 0;
+}
+.office-files {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  padding: 16px 12px;
+  background: var(--card);
+}
+.office-files-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.office-files-title h2 {
+  font-size: 16px;
+  padding: 0 8px;
+}
+.office-files-title h2 span {
+  color: var(--secondary-text);
+  margin-left: 8px;
+  font-weight: 400;
+}
+.office-search {
+  width: 100%;
+  margin: 10px 0;
+}
+.office-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.office-select-all {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+.office-file-list {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  margin: 4px -4px 10px;
+}
+.office-mobile-tools {
+  display: none;
+}
+.office-view-tabs {
+  display: none;
+}
+.office-options {
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.office-options > summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+.office-options[open] > summary {
+  margin-bottom: 12px;
+}
+.office-options .office-period {
+  padding-bottom: 14px;
+}
+.office-grid .office-row-current > [role='gridcell']:first-child {
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--foreground);
+}
+.office-schedule {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 16px;
+  border-left: 1px solid var(--line);
+  background: var(--card);
+}
+.office-schedule-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.office-schedule-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.office-schedule .work-calendar {
+  gap: 8px;
+}
+.office-schedule .calendar-toolbar {
+  gap: 0;
+}
+.office-schedule .calendar-toolbar h3 {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.office-schedule .calendar-toolbar > .text-button {
+  min-width: 44px;
+  padding: 8px;
+}
+.office-schedule .office-schedule-month {
+  flex: none;
+  grid-auto-rows: 58px;
+  overflow: visible;
+}
+.office-schedule .calendar-day {
+  padding: 3px;
+  gap: 2px;
+}
+.office-schedule-day-state {
+  color: var(--secondary-text);
+  font-size: 11px;
+  line-height: 1.2 !important;
+  padding-left: 3px;
+}
+.office-schedule-day-state.is-missing {
+  color: var(--warning-text);
+  font-weight: 650;
+}
+.office-schedule .calendar-selected-names {
+  gap: 12px;
+  overflow: visible;
+}
+.office-schedule .calendar-role-group {
+  flex-wrap: wrap;
+  overflow: visible;
+  gap: 6px;
+}
+.office-schedule .calendar-person {
+  min-height: 44px;
+  border: 1px solid transparent;
+  gap: 6px;
+  padding: 6px 9px;
+}
+.office-schedule .calendar-person time {
+  font-size: 11px;
+  opacity: 0.85;
+}
+.office-schedule .calendar-person.office-schedule-person-current {
+  outline: 1px solid var(--foreground);
+  outline-offset: 2px;
+}
+.office-schedule-empty {
+  color: var(--secondary-text);
+  font-size: 13px;
+  padding-top: 4px;
+}
+.office-file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0 10px;
+}
+.office-file-row.is-active {
+  background: var(--muted);
+  border-color: var(--line);
+}
+.office-file-row:hover {
+  background: var(--muted);
+}
+.office-file-row > button {
+  flex: 1;
+  min-width: 0;
+  min-height: 84px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+.office-file-row button > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.office-file-row small {
+  color: var(--secondary-text);
+  font-size: 12px;
+}
+.office-filename {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.office-files-bottom {
+  border-top: 1px solid var(--line);
+  padding: 14px 4px 0;
+  display: grid;
+  gap: 14px;
+}
+.office-files-bottom > span {
+  display: flex;
+  justify-content: space-between;
+}
+.office-editor {
+  min-width: 0;
+  min-height: 0;
+  padding: 24px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.office-editor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+.office-editor-top h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.office-editor-top p {
+  color: var(--secondary-text);
+  margin-top: 6px;
+  font-size: 12px;
+}
+.office-actions {
+  display: flex;
+  gap: 8px;
+}
+.office-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.office-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+.office-controls label:first-child {
+  flex: 1;
+  max-width: 250px;
+  min-width: 160px;
+}
+.office-controls label input {
+  width: 150px;
+}
+.office-period {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+.office-period input {
+  width: 146px;
+  padding: 8px;
+}
+.office-grid-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 8px;
+}
+.office-grid-toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.office-grid-toolbar > div > span {
+  color: var(--secondary-text);
+  font-size: 12px;
+  margin-right: 8px;
+}
+.office-grid {
+  --rdg-color: var(--foreground);
+  --rdg-background-color: var(--card);
+  --rdg-border-color: var(--line);
+  --rdg-header-background-color: var(--muted);
+  --rdg-row-hover-background-color: var(--muted);
+  --rdg-row-selected-background-color: var(--accent-bg);
+  --rdg-row-selected-hover-background-color: var(--accent-bg);
+  --rdg-selection-color: var(--accent-text);
+  --rdg-font-size: 14px;
+  min-height: 280px;
+  flex: 1 0 320px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-family: inherit;
+  color-scheme: inherit;
+}
+.office-grid [role='columnheader'] {
+  font-weight: 550;
+}
+.office-grid input {
+  border-radius: 0;
+  min-height: 40px;
+  width: 100%;
+  font-size: 14px;
+}
+.office-grid .office-cell-missing {
+  background: var(--warning-bg);
+  box-shadow: inset 0 -1px var(--warning-text);
+}
+.office-empty-cell,
+.office-secondary {
+  color: var(--secondary-text);
+}
+.office-cell-missing .office-empty-cell {
+  color: var(--warning-text);
+  font-size: 12px;
+}
+.office-changed {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent-text);
+}
+.office-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.office-date small {
+  color: var(--secondary-text);
+  font-size: 12px;
+}
+.office-number {
+  text-align: right;
+}
+.office-status {
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+.office-status-missing,
+.office-status-invalid,
+.office-status-duplicate {
+  font-weight: 600;
+  color: var(--warning-text);
+}
+.office-status-reviewed,
+.office-status-ok {
+  color: var(--success-text);
+}
+.office-grid-empty {
+  padding: 28px;
+  grid-column: 1 / -1;
+  color: var(--secondary-text);
+}
+.office-row-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.office-row-detail span {
+  margin-right: auto;
+}
+.office-totals {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0 10px;
+}
+.office-totals > span {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: var(--secondary-text);
+}
+.office-totals strong {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--foreground);
+}
+.office-inline-warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  padding: 10px 12px;
+  margin-top: 10px !important;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.office-details {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 13px;
+}
+.office-details summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+.office-details li {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.office-missing-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+.office-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(1040px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+}
+.office-dialog::backdrop {
+  background: #0008;
+}
+.office-mapping {
+  width: min(1040px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 20px 80px #00000024;
+}
+.office-mapping > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.office-mapping h2 {
+  font-size: 22px;
+}
+.office-mapping p {
+  color: var(--secondary-text);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.office-mapping-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.office-mapping-fields label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+.office-sheet-preview {
+  overflow: auto;
+  max-height: 240px;
+  border: 1px solid var(--line);
+}
+.office-sheet-preview table {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.office-sheet-preview :is(th, td) {
+  border: 1px solid var(--line);
+  min-width: 80px;
+  padding: 8px;
+  white-space: nowrap;
+  max-width: 250px;
+  overflow: hidden;
+}
+.office-sheet-preview th {
+  background: var(--muted);
+}
+.office-mapping footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.office-mapping footer span {
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+.office-printing {
+  overflow: auto;
+}
+.office-print-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+}
+.office-print-toolbar p {
+  flex: 1;
+  color: var(--secondary-text);
+}
+.office-print-pages {
+  overflow-x: auto;
+  padding: 28px 16px;
+  flex-shrink: 0;
+}
+.office-print-page {
+  width: 210mm;
+  min-height: 284mm;
+  padding: 13mm;
+  margin: 0 auto 24px;
+  background: white;
+  color: #202020;
+  font-size: 11px;
+}
+.office-print-page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #202020;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.office-print-page header > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.office-print-page h1 {
+  font-size: 22px;
+}
+.office-print-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.office-print-meta strong {
+  font-size: 14px;
+}
+.office-print-notice {
+  font-size: 11px;
+  padding-bottom: 10px;
+}
+.office-print-page table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.office-print-page :is(th, td) {
+  border: 1px solid #8a8a8a;
+  padding: 4px;
+  text-align: center;
+  height: 23px;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.office-print-page th {
+  background: #f0f0f0;
+  font-weight: 600;
+}
+.office-print-page th:first-child {
+  width: 16%;
+}
+.office-print-page th:nth-child(2) {
+  width: 6%;
+}
+.office-print-page th:last-child {
+  width: 23%;
+}
+.office-print-blank {
+  display: block;
+  min-height: 12px;
+}
+.office-print-total {
+  display: flex;
+  justify-content: flex-end;
+  gap: 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid #888;
+}
+.office-print-total strong {
+  margin-left: 12px;
+  font-size: 16px;
+}
+.office-print-page footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #555;
+  margin-top: 14px;
+  font-size: 10px;
+}
+.office-print-page footer span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .office-workbench {
+    grid-template-columns: 176px minmax(0, 1fr) 320px;
+  }
+  .office-editor {
+    padding: 18px;
+  }
+  .office-editor-top {
+    flex-wrap: wrap;
+  }
+  .office-grid-toolbar > div {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 155px;
+  }
+  .office-grid-toolbar > div > span {
+    width: 100%;
+    text-align: right;
+    margin-right: 0;
+  }
+  .office-totals {
+    gap: 14px;
+  }
+}
+@media (max-width: 1100px) {
+  .office-header {
+    padding: 10px 12px;
+    min-height: 64px;
+  }
+  .office-header-actions {
+    gap: 2px;
+  }
+  .office-header-actions .office-account {
+    display: none;
+  }
+  .office-header-actions a {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .office-brand {
+    gap: 6px;
+  }
+  .office-brand h1 {
+    font-size: 18px;
+    padding-left: 8px;
+  }
+  .office-brand .brand-wordmark {
+    width: 104px;
+  }
+  .office-start {
+    padding: 24px 16px;
+  }
+  .office-start-mode {
+    flex-direction: column;
+  }
+  .office-dropzone {
+    padding: 24px 16px;
+  }
+  .office-workbench {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .office-view-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+    flex-shrink: 0;
+  }
+  .office-view-tabs button {
+    min-height: 48px;
+    flex: 1;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--secondary-text);
+  }
+  .office-view-tabs button[aria-selected='true'] {
+    color: var(--glass-action);
+    border-bottom-color: currentColor;
+    font-weight: 650;
+  }
+  .office-workbench[data-mobile-view='editor'] .office-schedule,
+  .office-workbench[data-mobile-view='schedule'] .office-editor {
+    display: none;
+  }
+  .office-schedule {
+    flex-shrink: 0;
+    overflow: visible;
+    border: 0;
+    padding: 16px 12px;
+  }
+  .office-schedule .office-schedule-month {
+    grid-auto-rows: 54px;
+  }
+  .office-schedule .calendar-person {
+    min-height: 44px;
+  }
+  .office-files {
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .office-files-title {
+    min-height: 40px;
+  }
+  .office-mobile-tools {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .office-mobile-tools summary {
+    min-height: 44px;
+    align-content: center;
+    cursor: pointer;
+  }
+  .office-mobile-tools > input {
+    width: 100%;
+  }
+  .office-mobile-tools > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .office-search,
+  .office-select-all {
+    display: none;
+  }
+  .office-file-list {
+    display: flex;
+    max-height: 104px;
+    margin: 0 -6px;
+    flex: auto;
+    overflow-x: auto;
+  }
+  .office-file-row {
+    min-width: 190px;
+    max-width: 240px;
+  }
+  .office-file-row > button {
+    min-height: 72px;
+  }
+  .office-files-bottom {
+    display: none;
+  }
+  .office-editor {
+    flex-shrink: 0;
+    overflow: visible;
+    padding: 18px 12px;
+  }
+  .office-editor-top {
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .office-editor-top h2 {
+    font-size: 22px;
+  }
+  .office-actions {
+    width: 100%;
+  }
+  .office-actions .office-button {
+    flex: 1;
+    padding: 10px;
+  }
+  .office-controls {
+    gap: 8px;
+  }
+  .office-controls label:first-child {
+    max-width: none;
+    min-width: 130px;
+  }
+  .office-controls label input {
+    width: 120px;
+  }
+  .office-period {
+    gap: 5px;
+  }
+  .office-period > span:first-child {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .office-period input {
+    width: 137px;
+  }
+  .office-grid {
+    flex: none;
+    height: 420px;
+    min-height: 420px;
+  }
+  .office-grid-toolbar {
+    font-size: 12px;
+  }
+  .office-totals {
+    justify-content: space-between;
+  }
+  .office-totals > span {
+    gap: 8px;
+  }
+  .office-totals strong {
+    font-size: 18px;
+  }
+  .office-mapping-backdrop {
+    padding: 10px;
+  }
+  .office-mapping {
+    padding: 18px;
+    max-height: calc(100dvh - 20px);
+  }
+  .office-mapping-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .office-print-toolbar {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 8px;
+  }
+  .office-print-toolbar p {
+    flex-basis: 100%;
+    order: 3;
+    font-size: 12px;
+  }
+  .office-print-toolbar .primary {
+    margin-left: auto;
+  }
+  .office-print-page {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .office-app * {
+    transition: none !important;
+  }
+}
+@media (max-width: 380px) {
+  .office-header-actions a span {
+    display: none;
+  }
+  .office-header-actions a {
+    padding: 10px;
+  }
+}
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+@media print {
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .office-app.office-printing {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .office-no-print,
+  .office-file-input {
+    display: none !important;
+  }
+  .office-print-pages {
+    padding: 0;
+    overflow: visible;
+  }
+  .office-print-page {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    break-after: page;
+  }
+  .office-print-page:last-child {
+    break-after: auto;
+  }
+  .office-print-page tr,
+  .office-print-total {
+    break-inside: avoid;
+  }
+  .office-print-page th {
+    print-color-adjust: exact;
+  }
+}
