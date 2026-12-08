@@ -6,7 +6,7 @@ import zxingcpp
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
-config = json.loads((root / 'shared/app-link.json').read_text(encoding='utf-8'))
+config = json.loads((root / 'domain/platform/app-link.json').read_text(encoding='utf-8'))
 qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=12, border=4)
 qr.add_data(config['url'])
 qr.make(fit=True)
