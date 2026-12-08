@@ -6,7 +6,7 @@
 
 | 프로젝트 | 무엇을 할 수 있나요? | 먼저 볼 곳 |
 | --- | --- | --- |
-| **직원 앱** | 테이블별 예약을 확인하고, 직원별 배정 시간을 정하고, 현장에서 출퇴근을 기록합니다. | [앱 소개](apps/operations/) · [시간별 배정 로직](apps/operations/shared/manual-schedule.mjs) |
+| **직원 앱 · iPhone 홈 화면 웹앱(PWA)** | iPhone 홈 화면의 진심우 아이콘으로 앱을 열어 예약과 배정을 확인하고 출퇴근을 기록합니다. | [iPhone 구현](apps/operations/#iphone-홈-화면-웹앱) · [직원 앱 화면](apps/operations/app/crew-app.tsx) · [시간별 배정 로직](apps/operations/shared/manual-schedule.mjs) |
 | **근태 정산 웹** | 캡스 엑셀과 앱 출퇴근을 대조하고, 자정을 넘긴 근무까지 정산합니다. | [정산 웹 소개](apps/operations/app/office/) · [엑셀 처리](apps/operations/shared/office-workbook.mjs) |
 | **전자 메뉴판** | 손님은 메뉴와 사진을 보고, 매장에서는 데스크톱으로 가격과 구성을 편집합니다. | [메뉴판 소개](apps/menu/) · [편집 규칙](apps/menu/shared/menu.mjs) |
 | **Android 앱** | 갤럭시에서 직원 앱을 설치형 WebView로 열고 휴대폰의 연락처 선택기를 이용합니다. | [Android 프로젝트](apps/android/) |
