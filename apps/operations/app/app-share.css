@@ -1,0 +1,51 @@
+.app-share {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.app-share-qr {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.app-share-qr img {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  aspect-ratio: 1;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.app-share-qr figcaption {
+  font-size: 16px;
+  font-weight: 600;
+}
+.app-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.app-share-actions > * {
+  flex: 1 1 auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.app-share-url {
+  font-size: 14px;
+  color: var(--secondary-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
