@@ -1,0 +1,237 @@
+/* A dimmed surface keeps context without repainting the entire table through a blur. */
+[data-slot='dialog-overlay'],
+[data-slot='alert-dialog-overlay'],
+[data-slot='sheet-overlay'],
+[data-slot='drawer-overlay'] {
+  background: rgb(0 0 0 / 48%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Only this frame is fixed. Popup contents use normal flex layout, avoiding
+   Safari's fixed-inset/auto-margin/fit-content centering combination. */
+[data-slot='popup-viewport'] {
+  --popup-top: max(16px, env(safe-area-inset-top));
+  --popup-bottom: max(16px, env(safe-area-inset-bottom));
+  --popup-left: max(16px, env(safe-area-inset-left));
+  --popup-right: max(16px, env(safe-area-inset-right));
+  --dialog-max-height: calc(
+    var(--popup-viewport-height, var(--app-viewport-height)) -
+      var(--popup-top) - var(--popup-bottom)
+  );
+  position: fixed;
+  top: var(--popup-viewport-top, 0px);
+  left: var(--popup-viewport-left, 0px);
+  width: var(--popup-viewport-width, 100%);
+  height: var(--popup-viewport-height, var(--app-viewport-height));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--popup-top) var(--popup-right) var(--popup-bottom)
+    var(--popup-left);
+  z-index: 50;
+  pointer-events: none;
+}
+[data-slot='popup-viewport'][data-popup-frame='fullscreen'] {
+  padding: 0;
+  container: reservation-screen / size;
+}
+:is(
+  [data-slot='dialog-content'],
+  [data-slot='alert-dialog-content']
+)[data-popup-layout='center'] {
+  --popup-width: 480px;
+  --dialog-padding: 24px;
+  --dialog-max-height: calc(
+    var(--popup-viewport-height, var(--app-viewport-height)) -
+      var(--popup-top) - var(--popup-bottom)
+  );
+  position: relative !important;
+  inset: auto !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: var(--popup-width) !important;
+  min-width: 0;
+  height: auto;
+  max-height: var(--dialog-max-height) !important;
+  display: flex !important;
+  flex-direction: column;
+  flex: 0 1 auto;
+  padding: var(--dialog-padding) !important;
+  translate: none !important;
+  transform: none !important;
+  animation: none !important;
+  border: 1px solid var(--line);
+  border-radius: 16px !important;
+  background: var(--card);
+  color: var(--foreground);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+:is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content']
+  )[data-popup-layout='center']
+  > [data-slot='dialog-body'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(var(--dialog-max-height) - var(--dialog-padding) * 2 - 2px);
+  gap: 16px;
+  padding: 0 4px 2px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+[data-slot='dialog-body'] > *,
+[data-slot='dialog-body'] .stack,
+[data-slot='dialog-body'] .field,
+[data-slot='dialog-body'] fieldset {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-popup-layout='center']
+  :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+[data-popup-layout='center'] [data-slot='dialog-close'] {
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  z-index: 5;
+}
+[data-popup-layout='center']:has(> [data-slot='dialog-close'])
+  > [data-slot='dialog-body']
+  > :is([data-slot='dialog-title'], .stack:first-child) {
+  padding-inline-end: 44px;
+}
+[data-popup-layout='center'] [data-slot='alert-dialog-description'] {
+  color: var(--secondary-text);
+  line-height: 1.6;
+}
+[data-popup-layout='center'].broadcast-confirm {
+  --popup-width: 460px;
+}
+[data-popup-layout='center'].booking-time-dialog {
+  --popup-width: 400px;
+}
+.booking-time-dialog .booking-time-grid {
+  max-height: none;
+  overflow: visible;
+}
+.booking-time-dialog .booking-time-option {
+  min-width: 0;
+}
+.broadcast-confirm .broadcast-confirm-body {
+  overflow: visible;
+  max-height: none;
+}
+[data-popup-layout='fullscreen'][data-slot='dialog-content'] {
+  position: relative !important;
+  inset: auto !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column;
+  translate: none !important;
+  transform: none !important;
+  animation: none !important;
+  border: 0;
+  border-radius: 0 !important;
+  box-shadow: none;
+  overflow: hidden;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+[data-popup-layout='fullscreen'] > [data-slot='dialog-body'] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-height: none;
+  gap: 8px;
+  padding: 0;
+  overflow: hidden;
+  outline: none;
+}
+@media (max-width: 720px) {
+  :is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content']
+  )[data-popup-layout='center'] {
+    --dialog-padding: 20px;
+  }
+}
+@container reservation-screen (max-height: 740px) {
+  [data-popup-layout='fullscreen'] > [data-slot='dialog-body'] {
+    gap: 5px;
+  }
+}
+@container reservation-screen (max-height: 500px) {
+  [data-popup-layout='fullscreen'] > [data-slot='dialog-body'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(12rem, 1fr) auto;
+    grid-template-areas:
+      'month actions'
+      'week week'
+      'days days'
+      'footer footer';
+    overflow-y: auto;
+    gap: 3px;
+  }
+  .reservation-month-header { grid-area: actions; }
+  .reservation-month-header [data-slot='dialog-title'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .reservation-month-actions { gap: 2px; }
+  .reservation-month-toolbar { grid-area: month; }
+  .reservation-month-weekdays { grid-area: week; padding-block: 0; }
+  .reservation-month-days { grid-area: days; }
+  .reservation-month-footer { grid-area: footer; padding-top: 0; }
+  .reservation-month-footer button { min-height: 44px; }
+}
+@container reservation-screen (max-height: 500px) and (max-width: 520px) {
+  .reservation-month-day {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 0;
+    padding: 1px 2px;
+  }
+  .reservation-month-day strong {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: start;
+    min-height: 16px;
+  }
+}
