@@ -16,7 +16,7 @@ npm run dev
 
 ### 코드 탐색
 
-- [열람 화면](app/menu-app.tsx) · [편집 화면](app/menu-editor.tsx)
+- [열람 화면](features/catalog/menu-app.tsx) · [편집 화면](features/editor/menu-editor.tsx)
 - [메뉴 데이터 규칙](shared/menu.mjs) · [저장 버전 비교](lib/menu-store.ts)
 - [사진 업로드·조회](app/api/photos/) · [오프라인 처리](public/sw.js)
 
