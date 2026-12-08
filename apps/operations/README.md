@@ -38,8 +38,11 @@ pnpm run dev
 
 ### 코드 탐색
 
-- [app](app/) — 직원 화면, 정산 화면, 서버 요청 진입점
-- [shared](shared/) — 여러 화면이 공유하는 배정·예약·근태 규칙
+- [app](app/) — iPhone 앱 진입점, 정산 화면, 서버 요청 진입점
+- [features](features/) — 예약·배정·출퇴근·스케줄 등 업무별 화면
+- [domain](domain/) — 배정·예약·근태·계정 규칙
+- [integrations](integrations/) — 외부 문자·푸시 연결
+- [tests](tests/) — 기능별 테스트
 - [lib](lib/) — 인증, 데이터 저장, 역할별 조회
 - [drizzle](drizzle/) — 로컬 데이터베이스 스키마
 - [근태 정산 웹](app/office/) — 같은 서버의 사무용 화면
